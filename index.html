@@ -107,7 +107,7 @@ input{font:inherit}
 .copiar{width:96px;height:96px;border-radius:22px;display:inline-grid;place-items:center}
 /* 09 */
 .marco{height:220px;overflow:auto;border-radius:16px;background:var(--chip);box-shadow:var(--mi-sombra);width:100%;max-width:300px;position:relative;scrollbar-width:none}
-.marco::before{content:"Inicio de la lista";position:absolute;top:16px;left:0;right:0;text-align:center;font-size:12px;color:var(--suave);z-index:0}
+.marco::before{content:"Inicio de la lista";position:absolute;top:10px;left:0;right:0;text-align:center;font-size:12px;color:var(--suave);z-index:0}
 .marco ul{position:relative;z-index:1}
 /* 10 */
 dialog.dlg{padding:22px;background:var(--mi-sup);color:var(--mi-fg);max-width:300px;text-align:center;border-radius:20px}
@@ -180,8 +180,8 @@ dialog.plano::backdrop{background:transparent}
 .play{width:120px;height:120px;border-radius:50%;background:#14532d;display:grid;place-items:center;position:relative;margin:auto}
 .play svg{width:48px;height:48px;grid-area:1/1}
 .guia{position:absolute;inset:0;pointer-events:none}
-.guia::before,.guia::after{content:"";position:absolute;background:color-mix(in srgb,var(--acc) 80%,transparent)}
-.guia::before{left:50%;top:-10px;bottom:-10px;width:1px}.guia::after{top:50%;left:-10px;right:-10px;height:1px}
+.guia::before,.guia::after{content:"";position:absolute;background:var(--acc);z-index:1}
+.guia::before{left:calc(50% - 1px);top:-10px;bottom:-10px;width:2px}.guia::after{top:calc(50% - 1px);left:-10px;right:-10px;height:2px}
 .titular{font-size:24px;line-height:1.2;margin:0;font-weight:800}
 .titular.sin-bal{text-wrap:wrap}
 .tarjeta38{flex:1;border-radius:14px;padding:8px;background:var(--mi-sup);color:var(--mi-fg);border:1.5px solid #9ca3af}
@@ -460,6 +460,10 @@ dialog.plano::backdrop{background:transparent}
 <dialog class="dlg plano" id="d10b"><h3 style="margin:0 0 6px">¿Compartir este archivo?</h3><small>Cualquiera con el enlace podrá verlo</small><div class="fila" style="justify-content:center;margin-top:16px"><button class="btn sec" data-cerrar>Cancelar</button><button class="btn" data-cerrar>Compartir</button></div></dialog>
 <dialog class="dlg plano" id="d28"><h3 style="margin:0 0 6px">¿Estás seguro?</h3><small>Esta acción no se puede deshacer</small><div class="fila" style="justify-content:center;margin-top:16px"><button class="btn sec" data-cerrar>Cancelar</button><button class="btn" id="si28" style="background:#dc2626;color:#fff">Eliminar</button></div></dialog>
 
+<script>/* con #depurar en la dirección, los errores de la página se ven abajo (solo texto) */
+if(location.hash==='#depurar'){const caja=document.createElement('pre');caja.id='depurar';caja.style.cssText='position:fixed;left:8px;bottom:8px;z-index:99;max-width:60vw;max-height:40vh;overflow:auto;background:#000c;color:#fff;font:12px monospace;padding:8px;border-radius:8px;margin:0';caja.textContent='Sin errores';
+addEventListener('DOMContentLoaded',()=>document.body.append(caja));const anota=t=>{caja.textContent=(caja.textContent==='Sin errores'?'':caja.textContent+'\n')+t};
+addEventListener('error',e=>anota('Error: '+e.message+' ('+(e.filename||'').split('/').pop()+':'+e.lineno+')'));addEventListener('unhandledrejection',e=>anota('Promesa: '+(e.reason&&e.reason.message||e.reason)))}</script>
 <script src="vendor/texto-animado.js"></script>
 <script src="lib/micro.js"></script>
 <script>
@@ -558,7 +562,10 @@ const filas=(n=nombres)=>n.map((x,i)=>`<li><i class="pt c${i%5+1}"></i>${x}</li>
 ['#l9','#l9b','#l39','#l39b'].forEach(id=>$(id).innerHTML=filas());
 /* 10 */
 $$('[data-cerrar]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-$('#ab10').onclick=e=>sin(e.target)?$('#d10b').showModal():MI.focus($('#d10'),$('#fondo10'));
+/* los diálogos de prueba salen encima de su propia tarjeta, no en el centro de la pantalla */
+const junto=(d,el)=>{const r=el.closest('article').querySelector('.escena').getBoundingClientRect();
+  Object.assign(d.style,{margin:'0',inset:'auto',left:Math.max(8,r.left+r.width/2-d.offsetWidth/2)+'px',top:Math.max(8,r.top+r.height/2-d.offsetHeight/2)+'px'})};
+$('#ab10').onclick=e=>{const b=e.currentTarget;if(sin(b))$('#d10b').showModal();else MI.focus($('#d10'),$('#fondo10'));junto(sin(b)?$('#d10b'):$('#d10'),b)};
 /* 12 y 13 */
 let n12=1392;const pon12=d=>{n12+=d;const s=n12.toLocaleString('es-PE').replace(/,/g,' ');if(window.TA)TA.set($('#n12'),s,'odometer');else $('#n12').textContent=s;$('#n12b').textContent=s};
 $('#mas12').onclick=()=>pon12(58);$('#menos12').onclick=()=>pon12(-107);
@@ -596,7 +603,7 @@ lista5('#l20');lista5('#l28');
 $('#l20').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const li=b.closest('li');sin(li)?li.remove():MI.remove(li)});$('#r20').onclick=()=>lista5('#l20');
 let pend28=null;
 $('#l28').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const li=b.closest('li');
-  if(sin(li)){pend28=li;$('#d28').showModal();return}
+  if(sin(li)){pend28=li;$('#d28').showModal();junto($('#d28'),li);return}
   const sig=li.nextElementSibling;MI.remove(li);MI.deshacer('Archivo eliminado',()=>{li.getAnimations().forEach(a=>a.cancel());li.style.overflow='';$('#l28').insertBefore(li,sig&&sig.isConnected?sig:null)},{en:$('#e28')})});
 $('#si28').onclick=()=>{$('#d28').close();if(pend28)pend28.remove();if(!$('#l28').children.length)lista5('#l28')};
 /* 21 */
