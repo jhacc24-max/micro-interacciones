@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light dark">
 <title>42 micro-interacciones</title>
 <meta name="claude:search" content="Vitrina interactiva de 42 micro-interacciones de interfaz: triángulo de seguridad en submenús, mantener pulsado para eliminar, números tabulares, menús con origen, pila de avisos, deslizar para archivar, deshacer, errores pacientes, atracción magnética, de borroso a nítido y más. Cada tarjeta trae una consigna de qué probar, un interruptor Sin y Con y cámara lenta, en modo claro u oscuro. Parecido a una galería de detalles de UI o un catálogo de animaciones pequeñas.">
-<link rel="stylesheet" href="lib/micro.css">
-<link rel="stylesheet" href="vendor/texto-animado.css">
+<link rel="stylesheet" href="lib/micro.css?v=2.1">
+<link rel="stylesheet" href="vendor/texto-animado.css?v=2.1">
 <style>
 :root{--bg:#eeeef4;--tinta:#14141c;--suave:#5c5c74;--carta:#fffffff2;--linea:#d9d9e4;--chip:#e6e6ef;--acc:#e11d74;--acc2:#0891b2;--ok:#16a34a;--amb:#b45309;--vio:#7c3aed;
   --color-primary:var(--acc);font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
@@ -464,8 +464,8 @@ dialog.plano::backdrop{background:transparent}
 if(location.hash==='#depurar'){const caja=document.createElement('pre');caja.id='depurar';caja.style.cssText='position:fixed;left:8px;bottom:8px;z-index:99;max-width:60vw;max-height:40vh;overflow:auto;background:#000c;color:#fff;font:12px monospace;padding:8px;border-radius:8px;margin:0';caja.textContent='Sin errores';
 addEventListener('DOMContentLoaded',()=>document.body.append(caja));const anota=t=>{caja.textContent=(caja.textContent==='Sin errores'?'':caja.textContent+'\n')+t};
 addEventListener('error',e=>anota('Error: '+e.message+' ('+(e.filename||'').split('/').pop()+':'+e.lineno+')'));addEventListener('unhandledrejection',e=>anota('Promesa: '+(e.reason&&e.reason.message||e.reason)))}</script>
-<script src="vendor/texto-animado.js"></script>
-<script src="lib/micro.js"></script>
+<script src="vendor/texto-animado.js?v=2.1"></script>
+<script src="lib/micro.js?v=2.1"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
