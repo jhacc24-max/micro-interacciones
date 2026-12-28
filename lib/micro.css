@@ -81,6 +81,8 @@ body:has(dialog.mi-focus[open]) .mi-stage,.mi-atras{transform:scale(.95);filter:
 
 /* 11 Modo oscuro desde el botón */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+/* 11: la pantalla nueva queda oculta hasta que el círculo crece desde el toque (evita el destello oscuro) */
+::view-transition-new(root){clip-path:circle(0 at var(--mi-tx,50%) var(--mi-ty,50%))}
 
 /* 14 Elevación al arrastrar */
 [data-mi="sort"]>*{transition:transform var(--mi-base) var(--mi-papel),box-shadow var(--mi-rapida);touch-action:pan-y}
