@@ -1,6 +1,6 @@
 # micro-interacciones
 
-42 detalles de interfaz que hacen que una app se sienta viva, en dos archivos sin dependencias (`lib/micro.css` + `lib/micro.js`, ~16 KB con gzip, MIT). Funcionan con toque, mouse y teclado, en modo claro y oscuro, y respetan "reducir movimiento". Sirven en web, PWA, Capacitor (Android), Tauri o Electron (Windows); para Compose y WinUI nativos hay equivalencias en `skill/referencia/nativo.md`.
+43 detalles de interfaz que hacen que una app se sienta viva, en dos archivos sin dependencias (`lib/micro.css` + `lib/micro.js`, ~16 KB con gzip, MIT). Funcionan con toque, mouse y teclado, en modo claro y oscuro, y respetan "reducir movimiento". Sirven en web, PWA, Capacitor (Android), Tauri o Electron (Windows); para Compose y WinUI nativos hay equivalencias en `skill/referencia/nativo.md`.
 
 - Vitrina: `index.html` (consigna, Sin / Con y cámara lenta en cada tarjeta). Con GitHub Pages: https://jhacc24-max.github.io/micro-interacciones/
 - Skill para Claude: `skill/SKILL.md` (cuándo poner cada una y cuáles preguntar antes).
@@ -15,9 +15,9 @@
 <script>MI.toast('Guardado', {tono: 'ok'})</script>
 ```
 
-Atributos: `data-mi="safe|hold|origin|expand|elastic|sort|swipe|depth|tabs|stagger|paciente|iman|nitido|borde|grupos|limpio"`, `data-mi-tip`, clases `.mi-num`, `.mi-concentric`, `.mi-swap`, `.mi-avatars`, `.mi-check`, `dialog.mi-focus`.
+Atributos: `data-mi="safe|hold|origin|expand|elastic|sort|swipe|depth|tabs|stagger|paciente|iman|nitido|borde|grupos|limpio|tinte"`, `data-mi-color`, `data-mi-target`, `data-mi-tip`, clases `.mi-num`, `.mi-tinte-acento`, `.mi-tinte-texto`, `.mi-concentric`, `.mi-swap`, `.mi-avatars`, `.mi-check`, `dialog.mi-focus`.
 Funciones: `MI.estado`, `MI.deshacer`, `MI.focus`, `MI.paso`, `MI.sacudir`, `MI.nitido`, `MI.grupos`, `MI.limpiar`, `MI.pulse`, `MI.swap`, `MI.theme`, `MI.toast`, `MI.check`, `MI.remove`, `MI.shake`, `MI.optimista`, `MI.origin`, `MI.expand`, `MI.collapse`, `MI.replay`, `MI.haptic`, `MI.init`.
-Eventos: `mi:hold`, `mi:hold-cancel`, `mi:sort`, `mi:tab`, `mi:sync`, `mi:sync-error`, `mi:tri`.
+Eventos: `mi:hold`, `mi:hold-cancel`, `mi:sort`, `mi:tab`, `mi:sync`, `mi:sync-error`, `mi:tri`, `mi:tinte`.
 
 Si el proyecto tiene `motion.tokens.css` (`--v-base`, `--a-resorte`…) y la paleta (`--color-primary`, `--color-error`…), la biblioteca los usa sola.
 

@@ -218,6 +218,12 @@ body:has(dialog.mi-focus[open]) .mi-stage,.mi-atras{transform:scale(.95);filter:
 .mi-grupo{display:grid;gap:6px;margin-bottom:22px}
 .mi-grupo>label{font-size:.85em;font-weight:600}
 
+/* 43 el filtro tiñe la lista */
+[data-mi="tinte"] [data-mi-color]{transition:box-shadow var(--mi-base) var(--mi-petalo)}
+[data-mi="tinte"] [data-mi-color][aria-pressed="true"]{box-shadow:0 0 0 2px var(--mi-tinte)}
+.mi-tinte-acento{background-color:var(--mi-tinte,var(--mi-acc));transition:background-color var(--mi-base) var(--mi-petalo)}
+.mi-tinte-texto{color:var(--mi-tinte,var(--mi-acc));transition:color var(--mi-base) var(--mi-petalo)}
+
 @media (prefers-reduced-motion:reduce){
   :root{--mi-hold:2s;--mi-paso:0ms}
   .mi-pulse,.mi-pop,.mi-shake,.mi-check.is-done svg{animation:none}
