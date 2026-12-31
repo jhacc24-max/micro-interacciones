@@ -224,6 +224,17 @@ body:has(dialog.mi-focus[open]) .mi-stage,.mi-atras{transform:scale(.95);filter:
 .mi-tinte-acento{background-color:var(--mi-tinte,var(--mi-acc));transition:background-color var(--mi-base) var(--mi-petalo)}
 .mi-tinte-texto{color:var(--mi-tinte,var(--mi-acc));transition:color var(--mi-base) var(--mi-petalo)}
 
+/* 44 recuadro que se dibuja */
+.mi-rodear-en{position:relative}
+.mi-rodear{position:absolute;overflow:visible;pointer-events:none;z-index:2}
+.mi-rodear rect{fill:none;stroke:var(--mi-rodear,var(--mi-acc));stroke-width:3;stroke-dasharray:1;stroke-dashoffset:0}
+
+/* 46 filas que se abren y se recogen */
+.mi-recogiendo{overflow:hidden}
+[data-mi="recoger"]>[hidden]{display:none!important}
+.mi-mas{display:block;width:100%;min-height:44px;margin-top:8px;padding:0 16px;border:0;border-radius:10px;font:inherit;font-weight:700;white-space:nowrap;cursor:pointer;background:var(--mi-mas-fondo,var(--mi-fg));color:var(--mi-mas-texto,var(--mi-sup))}
+.mi-mas[hidden]{display:none}
+
 @media (prefers-reduced-motion:reduce){
   :root{--mi-hold:2s;--mi-paso:0ms}
   .mi-pulse,.mi-pop,.mi-shake,.mi-check.is-done svg{animation:none}

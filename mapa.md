@@ -10,14 +10,18 @@ markmap:
 ## Videos
 - ✅ Video 1: 25 demos por cuadros
 - ✅ Video 2: 17 detalles por cuadros
+- ✅ Video de pantallas: 44, 45 y 46
 - ✅ Sin audio: solo imagen
 ## Biblioteca
 - ✅ micro.css y micro.js v2
+- ✅ v4: 46 detalles (31 dic)
 - ✅ 42 detalles, 16 KB gzip
 - ✅ Usa tokens de movimiento
 - ✅ Táctil, mouse y teclado
 - ✅ Reducir movimiento respetado
 - ⏳ Probar en navegador real
+- ✅ 43 a 46 probadas en Chromium
+- ⏳ Compilar 44 a 46 en Compose y WinUI
 ## Correcciones de F (26 dic)
 - ✅ 01 triángulo visible en vivo
 - ✅ 05 punto de origen
