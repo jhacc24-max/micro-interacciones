@@ -1,9 +1,9 @@
 ---
 name: "micro-interacciones"
-description: "Úsala siempre, sin que te lo pidan, al crear o cambiar una pantalla, botón, lista, menú, formulario o diálogo de una app o web (PWA, Android, Windows): 43 micro-interacciones propias y cuándo poner cada una."
+description: "Úsala siempre, sin que te lo pidan, al crear o cambiar una pantalla, botón, lista, menú, formulario o diálogo de una app o web (PWA, Android, Windows): 46 micro-interacciones propias y cuándo poner cada una."
 ---
 
-# Micro-interacciones (43 detalles, código propio)
+# Micro-interacciones (46 detalles, código propio)
 
 Responde en español. No reescribas los efectos: copia los dos archivos y usa el atributo o la función. Así se gastan pocos tokens.
 
@@ -54,6 +54,9 @@ Si GitHub no responde, busca `/mnt/project-files/micro-interacciones/lib/` y avi
 - 41 Números largos en grupos · `data-mi="grupos"` (`data-mi-grupo="4"`) o `MI.grupos(t,4)` · tarjetas, cuentas, códigos largos.
 - 42 Aceptar cualquier formato · `data-mi="limpio"` (`data-mi-formato="### ### ###"`, `data-mi-min`) o `MI.limpiar(t,formato)` · teléfonos, DNI, RUC, montos.
 - 43 El filtro tiñe la lista · `data-mi="tinte"` en el grupo de tarjetas de estado, cada una con `data-mi-color`, y `data-mi-target="#lista"`; en la lista, `.mi-tinte-acento` (barras, puntos) o `.mi-tinte-texto` (evento `mi:tinte`, la app filtra) · tarjetas que filtran una tabla o lista (pedidos, alumnos, stock) / tarjetas que solo informan.
+- 44 Recuadro que se dibuja · `data-mi="rodear"` en el botón, con `data-mi-target="#lote,#vence"`, o `const quitar = MI.rodear(els,{ms:4000})` · señalar una zona, de una en una: lo que falta llenar, un cambio, un paso de la guía de inicio / errores de un campo (usa 24 y 29).
+- 45 Tarjetas que se reacomodan · `MI.reacomodar(caja, () => { ordenar, filtrar con hidden o cambiar clases })`; mueve las mismas tarjetas, no las vuelvas a crear · ordenar, filtrar o cambiar de vista, hasta unas 30 tarjetas (pedidos, stock, catálogos) / tablas de cientos de filas; para arrastrar usa 14.
+- 46 Filas que se abren y se recogen · `data-mi="recoger" data-mi-ver="3"` en la lista; pone solo el botón "Mostrar 9 más" y "Mostrar menos" (textos en `data-mi-mas` y `data-mi-menos`, botón propio con `data-mi-boton="#id"`, evento `mi:recoger`) · listas con resumen arriba (reglas-pantalla c4) / listas de 4 filas o menos.
 
 **Pregunta primero** (cambian el flujo o el diseño):
 - 02 Mantener pulsado para eliminar · `data-mi="hold"` (2 s llena, 0,2 s vacía; `mi:hold`) · borrar algo grande sin "¿seguro?".

@@ -45,4 +45,66 @@ Mismos tiempos que la biblioteca: toque 100 ms, rápida 180, base 300, amplia 46
 | 41 | `VisualTransformation` que agrupa de a 4 | `TextChanging` que inserta espacios |
 | 42 | aceptar todo en `onValueChange`; limpiar con `filter { it.isDigit() }` al perder el foco | limpiar en `LostFocus` con `Regex.Replace("\\D", "")` |
 | 43 | `animateColorAsState(colorDeLaTarjeta)` compartido por las barras (`LinearProgressIndicator(color = tinte)`); tarjeta elegida con `border(2.dp, tinte)` | `SolidColorBrush` compartido en recursos, animado con `ColorAnimation`; tarjeta elegida con `BorderBrush` del mismo color |
+| 44 | `Canvas` encima de la zona: `PathMeasure` del `RoundRect` + `getSegment(0f, largo * avance)` con `Animatable` (tween 650 ms); posición con `onGloballyPositioned`. Código abajo | `Rectangle` sin relleno en un `Canvas` encima, `StrokeDashArray` = perímetro ÷ grosor y `StrokeDashOffset` a 0 en 650 ms. Código abajo |
+| 45 | `LazyVerticalGrid` con `items(lista, key = { it.id })` y `Modifier.animateItem(placementSpec = tween(460))`; tarjeta que cambia de tamaño: `GridItemSpan` y `animateContentSize()` | `GridView`/`ItemsRepeater` con `RepositionThemeTransition`; ordenar con `ObservableCollection.Move`, sin recrear la lista |
+| 46 | `Column(Modifier.animateContentSize())` + `AnimatedVisibility(abierta, enter = fadeIn() + expandVertically())` y botón "Mostrar 9 más". Código abajo | `ItemsRepeater` con las 3 primeras filas y el resto en un `Expander` propio o `StackPanel` con `AddDeleteThemeTransition`; el botón cambia de texto |
 | 31 | curva `FastOutSlowInEasing` o `CubicBezierEasing(.16f,1f,.3f,1f)` | `CubicBezierEasingFunction(0.16,1,0.3,1)` |
+
+
+## 44 en código
+Compose:
+```kotlin
+@Composable
+fun Recuadro(visible: Boolean, zona: Rect?, color: Color = MaterialTheme.colorScheme.primary) {
+    val avance = remember { Animatable(0f) }
+    val quieto = Settings.Global.getFloat(LocalContext.current.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+    LaunchedEffect(visible, zona) {
+        if (!visible) avance.snapTo(0f)
+        else if (quieto) avance.snapTo(1f)
+        else { avance.snapTo(0f); avance.animateTo(1f, tween(650, easing = CubicBezierEasing(.5f, 0f, .2f, 1f))) }
+    }
+    if (visible && zona != null) Canvas(Modifier.fillMaxSize()) {
+        val m = 7.dp.toPx()
+        val linea = Path().apply { addRoundRect(RoundRect(zona.inflate(m), CornerRadius(10.dp.toPx()))) }
+        val medida = PathMeasure().apply { setPath(linea, false) }
+        val tramo = Path()
+        medida.getSegment(0f, medida.length * avance.value, tramo, true)
+        drawPath(tramo, color, style = Stroke(3.dp.toPx(), cap = StrokeCap.Round))
+    }
+}
+// En la zona: Modifier.onGloballyPositioned { zona = it.boundsInParent() }  (Canvas y zona dentro del mismo Box)
+```
+WinUI 3 (C#), con un `Canvas x:Name="Capa" IsHitTestVisible="False"` encima del contenido:
+```csharp
+void Rodear(FrameworkElement zona, Brush color) {
+    Capa.Children.Clear();
+    var p = zona.TransformToVisual(Capa).TransformPoint(new Point(0, 0));
+    double m = 7, w = zona.ActualWidth + 2 * m, h = zona.ActualHeight + 2 * m, largo = 2 * (w + h) / 3;
+    var r = new Rectangle { Width = w, Height = h, RadiusX = 10, RadiusY = 10, Stroke = color, StrokeThickness = 3,
+        StrokeDashArray = new DoubleCollection { largo, largo }, StrokeDashOffset = 0 };
+    Canvas.SetLeft(r, p.X - m); Canvas.SetTop(r, p.Y - m); Capa.Children.Add(r);
+    if (!new UISettings().AnimationsEnabled) return;
+    var a = new DoubleAnimation { From = largo, To = 0, Duration = TimeSpan.FromMilliseconds(650), EnableDependentAnimation = true,
+        EasingFunction = new CubicEase { EasingMode = EasingMode.EaseInOut } };
+    Storyboard.SetTarget(a, r); Storyboard.SetTargetProperty(a, "StrokeDashOffset");
+    var s = new Storyboard(); s.Children.Add(a); s.Begin();
+}
+```
+
+## 46 en código
+Compose:
+```kotlin
+@Composable
+fun <T> ListaRecogida(datos: List<T>, ver: Int = 3, fila: @Composable (T) -> Unit) {
+    var abierta by rememberSaveable { mutableStateOf(false) }
+    val faltan = (datos.size - ver).coerceAtLeast(0)
+    Column {
+        datos.take(ver).forEach { fila(it) }
+        AnimatedVisibility(abierta, enter = expandVertically(tween(460)) + fadeIn(tween(260)), exit = shrinkVertically(tween(460)) + fadeOut(tween(160))) {
+            Column { datos.drop(ver).forEach { fila(it) } }
+        }
+        if (faltan > 0) Button({ abierta = !abierta }, Modifier.fillMaxWidth()) { Text(if (abierta) "Mostrar menos" else "Mostrar $faltan más", maxLines = 1, softWrap = false) }
+    }
+}
+```
+WinUI 3: pon las filas que faltan en `<StackPanel x:Name="Resto" Visibility="Collapsed">` con `<StackPanel.ChildrenTransitions><TransitionCollection><EntranceThemeTransition IsStaggeringEnabled="True" FromVerticalOffset="-8"/></TransitionCollection></StackPanel.ChildrenTransitions>`; el botón cambia `Visibility` y su texto.
