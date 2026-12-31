@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>42 micro-interacciones</title>
-<meta name="claude:search" content="Vitrina interactiva de 42 micro-interacciones de interfaz: triángulo de seguridad en submenús, mantener pulsado para eliminar, números tabulares, menús con origen, pila de avisos, deslizar para archivar, deshacer, errores pacientes, atracción magnética, de borroso a nítido y más. Cada tarjeta trae una consigna de qué probar, un interruptor Sin y Con y cámara lenta, en modo claro u oscuro. Parecido a una galería de detalles de UI o un catálogo de animaciones pequeñas.">
+<title>43 micro-interacciones</title>
+<meta name="claude:search" content="Vitrina interactiva de 43 micro-interacciones de interfaz: triángulo de seguridad en submenús, mantener pulsado para eliminar, números tabulares, menús con origen, pila de avisos, deslizar para archivar, deshacer, errores pacientes, atracción magnética, de borroso a nítido, filtros que tiñen la lista y más. Cada tarjeta trae una consigna de qué probar, un interruptor Sin y Con y cámara lenta, en modo claro u oscuro. Parecido a una galería de detalles de UI o un catálogo de animaciones pequeñas.">
 <link rel="stylesheet" href="lib/micro.css?v=2.1">
 <link rel="stylesheet" href="vendor/texto-animado.css?v=2.1">
 <style>
@@ -154,7 +154,17 @@ dialog.plano::backdrop{background:transparent}
 .barra-h button:hover{background:var(--chip)}
 .espera{position:absolute;left:50%;top:-26px;width:16px;height:16px;margin-left:-8px;border-radius:50%;border:2px solid var(--suave);border-right-color:transparent;animation:mi-giro .7s linear infinite}
 .tip-sin{position:absolute;bottom:calc(100% + 8px);left:50%;translate:-50% 0;background:var(--tinta);color:var(--bg);font-size:12px;padding:6px 9px;border-radius:8px;white-space:nowrap;font-weight:600}
-/* 26-42 */
+/* 26-43 */
+.t43{display:grid;gap:10px;width:min(100%,360px)}
+.tarj43{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tarj43 button{border:0;border-radius:12px;padding:8px 10px;min-height:56px;text-align:left;font-size:12px;color:#1e1e2a;cursor:pointer}
+.tarj43 button b{display:block;font-size:18px}
+.tarj43.v-sin button[aria-pressed="true"]{box-shadow:0 0 0 2px #1e1e2a}
+.lista43{background:var(--mi-sup);color:var(--mi-fg);border-radius:12px;padding:10px 12px;display:grid;gap:8px;font-size:13px;--mi-acc:#3b6cff}
+.lista43 div{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:8px}
+.lista43 i{height:7px;border-radius:4px;background:var(--chip);overflow:hidden}
+.lista43 em{display:block;height:100%;border-radius:4px}
+.lista43 em:not(.mi-tinte-acento){background:#3b6cff}
 .verde{background:#14532d!important;color:#fff!important}
 .campo{width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--linea);background-color:var(--mi-sup);color:var(--mi-fg);font-size:16px;min-height:44px}
 .campo:focus{outline:2px solid color-mix(in srgb,var(--acc) 40%,transparent);outline-offset:1px}
@@ -202,7 +212,7 @@ dialog.plano::backdrop{background:transparent}
 </header>
 <main>
 <section class="hero">
-  <h1>42 detalles que hacen que una app <b>se sienta viva</b></h1>
+  <h1>43 detalles que hacen que una app <b>se sienta viva</b></h1>
   <p>En cada tarjeta lee la consigna rosada y prueba primero en <b>Sin</b> y luego en <b>Con</b>. El botón <b>Lento</b> la pone en cámara lenta. Todo sale de dos archivos chicos (micro.css y micro.js), con toque, mouse y teclado, en modo claro y oscuro.</p>
   <div class="filtros" data-mi="tabs" id="filtros"><button aria-selected="true">Todas</button><button>Se aplica sola</button><button>Pregunta primero</button><button>En otra base</button></div>
 </section>
@@ -452,6 +462,14 @@ dialog.plano::backdrop{background:transparent}
   <div class="escena"><div class="caja formu"><label for="t42">Celular</label>
     <input class="campo v-con" id="t42" data-mi="limpio" data-mi-formato="### ### ###" data-mi-min="9" inputmode="tel" autocomplete="off">
     <input class="campo v-sin" id="t42b" inputmode="tel" autocomplete="off"><div class="err-sin v-sin" id="e42b"></div></div></div></article>
+<article class="demo" data-g="sola" style="--h:230"><span class="num">43</span><h2>El filtro tiñe la lista</h2>
+  <p class="que">Al elegir una tarjeta de estado, la tabla toma su color y se entiende al instante qué estás viendo.</p>
+  <div class="escena"><div class="caja t43">
+    <div class="tarj43 v-con" data-mi="tinte" data-mi-target="#lista43"><button data-mi-color="#3b6cff" style="background:#e3ebff">Todos<b>528</b></button><button data-mi-color="#e8458b" style="background:#ffe1ee">Bajo 70 %<b>52</b></button><button data-mi-color="#1f9d5b" style="background:#ddf5e6">90 % o más<b>136</b></button></div>
+    <div class="tarj43 v-sin" id="tarj43b"><button style="background:#e3ebff">Todos<b>528</b></button><button style="background:#ffe1ee">Bajo 70 %<b>52</b></button><button style="background:#ddf5e6">90 % o más<b>136</b></button></div>
+    <div class="lista43 v-con" id="lista43"><div><span>Mía Paz</span><i><em class="mi-tinte-acento" style="width:82%"></em></i></div><div><span>Noé Ruiz</span><i><em class="mi-tinte-acento" style="width:64%"></em></i></div><div><span>Ana Vela</span><i><em class="mi-tinte-acento" style="width:47%"></em></i></div></div>
+    <div class="lista43 v-sin"><div><span>Mía Paz</span><i><em style="width:82%"></em></i></div><div><span>Noé Ruiz</span><i><em style="width:64%"></em></i></div><div><span>Ana Vela</span><i><em style="width:47%"></em></i></div></div>
+  </div></div></article>
 </div>
 <p class="pie">micro-interacciones · MIT · sin dependencias · 12 y 13 usan la biblioteca de animacion-texto; 31 usa tus tokens de movimiento.</p>
 </main>
@@ -513,7 +531,8 @@ const P={
 '39':'Mira el <b>final de la lista</b> y baja con la rueda. En Con se desvanece mientras quede más contenido.',
 '40':'Mira qué etiqueta va con qué campo. En Sin todo está igual de separado; en Con cada etiqueta queda pegada a su campo.',
 '41':'Borra el número y escribe <b>16 dígitos</b> seguidos. En Con se separan solos en grupos de cuatro.',
-'42':'Escribe <b>987-654 321</b> con guiones o espacios y sal del campo. En Sin te regaña; en Con lo limpia y le pone check.'};
+'42':'Escribe <b>987-654 321</b> con guiones o espacios y sal del campo. En Sin te regaña; en Con lo limpia y le pone check.',
+'43':'Toca <b>Bajo 70 %</b> y luego <b>90 % o más</b>. En Sin la tarjeta se marca pero la tabla sigue igual; en Con la tarjeta se marca con su color y las barras de la tabla lo toman.'};
 const lentoInicial=['05','08','21'];
 $$('.demo').forEach(d=>{const n=d.querySelector('.num').textContent,t=d.querySelector('.que');
   const pr=document.createElement('p');pr.className='prueba';pr.innerHTML='<b>Prueba:</b> '+P[n];t.after(pr);
@@ -675,6 +694,8 @@ card('37').addEventListener('modo',ajusta37);
 /* 38 */
 $('#t38').innerHTML=['Lima','Cusco','Puno'].map((n,i)=>`<div class="tarjeta38"><div style="background:${['#fbcfe8','#fde68a','#bfdbfe'][i]}"></div><b style="font-size:13px">${n}</b></div>`).join('');
 const pinta38=()=>$$('.tarjeta38').forEach(t=>t.classList.toggle('mi-suave',!sin(t)));pinta38();card('38').addEventListener('modo',pinta38);
+/* 43 Sin: la tarjeta se marca, la tabla no cambia */
+document.getElementById('tarj43b').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';document.querySelectorAll('#tarj43b button').forEach(x=>x.setAttribute('aria-pressed',String(x===b&&on)))});
 /* 42 Sin: solo números */
 $('#t42b').addEventListener('blur',e=>{const v=e.target.value,ok=!v||/^\d+$/.test(v);$('#e42b').textContent=ok?'':'Escribe solo números, sin espacios ni guiones';e.target.style.borderColor=ok?'':'var(--mi-err)'});
 }

@@ -44,4 +44,5 @@ Mismos tiempos que la biblioteca: toque 100 ms, rápida 180, base 300, amplia 46
 | 40 | `Column(verticalArrangement = spacedBy(4.dp))` por grupo y 22 dp entre grupos | `StackPanel Spacing="4"` por grupo y `Margin` 22 entre grupos |
 | 41 | `VisualTransformation` que agrupa de a 4 | `TextChanging` que inserta espacios |
 | 42 | aceptar todo en `onValueChange`; limpiar con `filter { it.isDigit() }` al perder el foco | limpiar en `LostFocus` con `Regex.Replace("\\D", "")` |
+| 43 | `animateColorAsState(colorDeLaTarjeta)` compartido por las barras (`LinearProgressIndicator(color = tinte)`); tarjeta elegida con `border(2.dp, tinte)` | `SolidColorBrush` compartido en recursos, animado con `ColorAnimation`; tarjeta elegida con `BorderBrush` del mismo color |
 | 31 | curva `FastOutSlowInEasing` o `CubicBezierEasing(.16f,1f,.3f,1f)` | `CubicBezierEasingFunction(0.16,1,0.3,1)` |
